@@ -1,0 +1,542 @@
+{
+  "script_version": "1.0",
+  "generated_utc": "2026-12-05T03:20:35+00:00",
+  "dataset": {
+    "region_name": "Kerala, India - Periyar/Pamba basins (flood season 2018)",
+    "region": "kerala2018",
+    "bbox": {
+      "lat_min": 9.5,
+      "lat_max": 10.5,
+      "lon_min": 76.25,
+      "lon_max": 77.2
+    },
+    "period": [
+      "2018-04-01",
+      "2018-08-31"
+    ],
+    "baseline": [
+      "2015-01-01",
+      "2017-12-31"
+    ],
+    "n_days": 153,
+    "rows": 10,
+    "cols": 10,
+    "n_nodes": 100,
+    "event_name": "Kerala floods, August 2018",
+    "event_window": [
+      "2018-08-08",
+      "2018-08-20"
+    ],
+    "npz_file": "real_kerala2018_rows10_cols10_days153.npz",
+    "label_definition": "flood_proxy = 1 where GloFAS river discharge on a day exceeds the cell's 95th percentile of daily discharge over the baseline period 2015-01-01 to 2017-12-31. This is a hydrological extreme-flow proxy, not an observed inundation map.",
+    "label_percentile": 95.0,
+    "label_rate": {
+      "overall": 0.3542483660130719,
+      "train": 0.24046728971962616,
+      "val": 0.5569565217391305,
+      "test": 0.6808695652173913
+    },
+    "feature_names": [
+      "rainfall_mm",
+      "soil_moisture_m3m3",
+      "river_discharge_m3s",
+      "temperature_c",
+      "et0_mm"
+    ],
+    "static_names": [
+      "lat",
+      "lon",
+      "elevation_m",
+      "slope_pct",
+      "log1p_mean_baseline_discharge"
+    ]
+  },
+  "sources": [
+    {
+      "id": "era5land",
+      "name": "ERA5-Land reanalysis (via Open-Meteo Historical Weather API)",
+      "provider": "ECMWF / Copernicus Climate Change Service (C3S); served by Open-Meteo.com",
+      "variables": "precipitation_sum, temperature_2m_mean, et0_fao_evapotranspiration, soil_moisture_0_to_7cm",
+      "resolution": "~9-11 km, hourly -> aggregated to daily",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "licence": "CC BY 4.0 (Open-Meteo, non-commercial use); Copernicus licence for ERA5-Land",
+      "citation": "Munoz Sabater, J. (2019) ERA5-Land hourly data from 1950 to present. Copernicus C3S CDS. doi:10.24381/cds.e2161bac"
+    },
+    {
+      "id": "glofas",
+      "name": "GloFAS v4 river discharge (via Open-Meteo Flood API)",
+      "provider": "Copernicus Emergency Management Service / ECMWF; served by Open-Meteo.com",
+      "variables": "river_discharge (m3/s)",
+      "resolution": "0.05 deg (~5 km), daily",
+      "url": "https://open-meteo.com/en/docs/flood-api",
+      "licence": "CC BY 4.0 (Open-Meteo, non-commercial use)",
+      "citation": "Harrigan, S. et al. (2020) GloFAS-ERA5 operational global river discharge reanalysis 1979-present. ESSD 12, 2043-2060."
+    },
+    {
+      "id": "dem",
+      "name": "Copernicus DEM GLO-90 (via Open-Meteo Elevation API)",
+      "provider": "ESA / Copernicus; served by Open-Meteo.com",
+      "variables": "elevation (m)",
+      "resolution": "90 m",
+      "url": "https://open-meteo.com/en/docs/elevation-api",
+      "licence": "Copernicus DEM licence; CC BY 4.0 (Open-Meteo)",
+      "citation": "Copernicus DEM GLO-90, ESA (2021). doi:10.5270/ESA-c5d3d65"
+    },
+    {
+      "id": "power",
+      "name": "NASA POWER daily meteorology (independent rainfall cross-check)",
+      "provider": "NASA Langley Research Center - POWER Project",
+      "variables": "PRECTOTCORR, GWETTOP, T2M",
+      "resolution": "0.5 x 0.625 deg, daily",
+      "url": "https://power.larc.nasa.gov/docs/services/api/",
+      "licence": "Free, public domain data (NASA)",
+      "citation": "NASA POWER Project, https://power.larc.nasa.gov/"
+    }
+  ],
+  "validation": {
+    "pearson_r_domain_mean_rainfall": 0.811,
+    "rmse_mm_per_day": 15.41,
+    "mean_bias_mm_per_day_era5_minus_power": 9.16,
+    "total_rain_mm_era5": 2746.7,
+    "total_rain_mm_power": 1345.5,
+    "n_days_compared": 153
+  },
+  "requests": [
+    {
+      "tag": "dem",
+      "url": "https://api.open-meteo.com/v1/elevation?latitude=10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000%2C76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000",
+      "retrieved_utc": "2026-12-05T03:18:16+00:00",
+      "bytes": 673,
+      "sha256": "c44a14c851df9ecee5a8267866d4542e134cbab29221e484ae647e070544bf96",
+      "cache_file": "raw\\api_cache\\dem_12c4f422d23b65.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:19+00:00",
+      "bytes": 966593,
+      "sha256": "807c3865e9c2cbbeff7690397265bd6dbf1de068da5a77db1b84f15d220ac135",
+      "cache_file": "raw\\api_cache\\era5land_3956145a7900bf.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:21+00:00",
+      "bytes": 966840,
+      "sha256": "eefcc394d49fcd42182edd6c8aececd998fae5e88e5c144c1a892efcdab2a30f",
+      "cache_file": "raw\\api_cache\\era5land_13a69d1cac5bbd.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:23+00:00",
+      "bytes": 966909,
+      "sha256": "bbbfd924170e618cd6d8edb262237ec4b8ef27b1e75cb57384c70c2e188a147e",
+      "cache_file": "raw\\api_cache\\era5land_6b06b4eb5a7ea0.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:25+00:00",
+      "bytes": 966948,
+      "sha256": "ca379b4dc2ffe7fc7cc47c9f839f23e1654194b53ea7e71893c3176d84953deb",
+      "cache_file": "raw\\api_cache\\era5land_0b64b9ca79ab1f.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:27+00:00",
+      "bytes": 966997,
+      "sha256": "512ac7338aa53d1b11113196ab39eea378f0368cfbebb86a0fe6b699e5931c8c",
+      "cache_file": "raw\\api_cache\\era5land_d2fa653d5249e2.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:29+00:00",
+      "bytes": 966906,
+      "sha256": "a78411fbb9509289a34a9818de7030ccb6cf555a4d975f1a1698b3fcee9cc8f5",
+      "cache_file": "raw\\api_cache\\era5land_55cdd939202805.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:31+00:00",
+      "bytes": 966861,
+      "sha256": "6cd7b4286d35a978795037da11987aa1c76c44f2468bcbd5df246c3836b443f2",
+      "cache_file": "raw\\api_cache\\era5land_dfb3306405eb98.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:34+00:00",
+      "bytes": 966848,
+      "sha256": "353558d471f3ce49f32d02efb7d3c7f514007e883c1b143d07b5544cc191a51b",
+      "cache_file": "raw\\api_cache\\era5land_7b489ef2f4ffda.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:36+00:00",
+      "bytes": 966794,
+      "sha256": "7807ea107d20577f5a76f9e9c53966afac2a6f79c7687c5e0d826e14cce7a093",
+      "cache_file": "raw\\api_cache\\era5land_4aa30c8e2607a7.json",
+      "from_cache": false
+    },
+    {
+      "tag": "era5land",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&start_date=2018-04-01&end_date=2018-08-31&daily=precipitation_sum%2Ctemperature_2m_mean%2Cet0_fao_evapotranspiration&hourly=soil_moisture_0_to_7cm&timezone=GMT",
+      "retrieved_utc": "2026-12-05T03:18:40+00:00",
+      "bytes": 966839,
+      "sha256": "81869a754e3dd8a2161cd3d131ee58e4d762f0424926b5d20f010c290118126c",
+      "cache_file": "raw\\api_cache\\era5land_1525adc38f92ed.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:41+00:00",
+      "bytes": 30613,
+      "sha256": "e96a9cb96e4bebc0296e79d1f976edb1f7fdfe7ec10c7593e16f19260c1cb0d5",
+      "cache_file": "raw\\api_cache\\glofas_period_87ddd38cb2c9a6.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:42+00:00",
+      "bytes": 30777,
+      "sha256": "7e75f63fa2ba5627daa88b98d0e924ce44ef2ba4cc5be740a2858740a31c0c0a",
+      "cache_file": "raw\\api_cache\\glofas_period_6e34502a36d748.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:44+00:00",
+      "bytes": 31392,
+      "sha256": "d151c2304f881f7fb64a2390b5f9779fe6deb55d604d45e6871886b2dcd28896",
+      "cache_file": "raw\\api_cache\\glofas_period_02b9bf10bfa37c.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:46+00:00",
+      "bytes": 31429,
+      "sha256": "e2c4f3b6f527cc3b837b66e481592463ea0a9a86d622fbd40c0003f9556338cd",
+      "cache_file": "raw\\api_cache\\glofas_period_03fd7a951e9309.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:47+00:00",
+      "bytes": 30842,
+      "sha256": "9880c5aa317e193179f54c28c8e20bb44550e89e468e2331e4361e781c6e61a4",
+      "cache_file": "raw\\api_cache\\glofas_period_83b2196b7bb209.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:48+00:00",
+      "bytes": 31212,
+      "sha256": "d02120a081a30786fcb0a13db52ced51abf8ab9f6c50de29f1342ce6e25799ed",
+      "cache_file": "raw\\api_cache\\glofas_period_a2c0582b4322b4.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:49+00:00",
+      "bytes": 31156,
+      "sha256": "0f39ce27b525e6ba0fc8b56c5ce5382f7d3c4658071b6ca2c0d4334ca7e1b2f7",
+      "cache_file": "raw\\api_cache\\glofas_period_dc4c919489d154.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:51+00:00",
+      "bytes": 30768,
+      "sha256": "c67547ab15d0ba9858a1898d15e5e3e005494c39671f90e45a68c435c1f08391",
+      "cache_file": "raw\\api_cache\\glofas_period_970bf952af19f3.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:52+00:00",
+      "bytes": 30956,
+      "sha256": "f262d63c90e61dd0aab48d4381d0badb4c68a2c6363530a74072e3ea89c792e5",
+      "cache_file": "raw\\api_cache\\glofas_period_d87cb3c92a5c39.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_period",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2018-04-01&end_date=2018-08-31",
+      "retrieved_utc": "2026-12-05T03:18:53+00:00",
+      "bytes": 31105,
+      "sha256": "eb585a5b8d7ba6050a331166bbe75e4d6c82b9875bd197fc7c10cdd463787719",
+      "cache_file": "raw\\api_cache\\glofas_period_20e19acad54a66.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000%2C10.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:18:56+00:00",
+      "bytes": 200678,
+      "sha256": "2f50e9ba688020ab513d5e0ab7a2d866274b8055fa4089788f882ddf1a756ed7",
+      "cache_file": "raw\\api_cache\\glofas_baseline_02efed9dfd8402.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889%2C10.3889&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:18:58+00:00",
+      "bytes": 201696,
+      "sha256": "accd03a3b021440be3d7c00b927a0cc799ecfd1f021238815688d95814845024",
+      "cache_file": "raw\\api_cache\\glofas_baseline_4a83459ef05066.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778%2C10.2778&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:18:59+00:00",
+      "bytes": 205159,
+      "sha256": "fd2631d12d02a7e28084c37867690d748af868cbaae1728488162770497ac438",
+      "cache_file": "raw\\api_cache\\glofas_baseline_c5807d303e583d.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667%2C10.1667&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:19:01+00:00",
+      "bytes": 205385,
+      "sha256": "d9761d554b2f9125cd111b319578dfa84006ddc63b8f1544b9482751834d8c67",
+      "cache_file": "raw\\api_cache\\glofas_baseline_786a2f59e68e01.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556%2C10.0556&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:19:02+00:00",
+      "bytes": 202518,
+      "sha256": "852e1b093147e274c051ccdf2d6f5ef7302aed5b996da6b856c6c9f110c15056",
+      "cache_file": "raw\\api_cache\\glofas_baseline_84eccaadebfa97.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444%2C9.9444&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:19:04+00:00",
+      "bytes": 204093,
+      "sha256": "2ae4618705537afd061147c3610d3b754a6059289b2c5a32900f53fe3c7bcb7a",
+      "cache_file": "raw\\api_cache\\glofas_baseline_f8b23b3b0be7df.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333%2C9.8333&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:19:05+00:00",
+      "bytes": 203714,
+      "sha256": "46112d8c0300161f21bd797cf6f911da944bf1066347f520a5c7d0bd25c78f7d",
+      "cache_file": "raw\\api_cache\\glofas_baseline_e807e8a511201a.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222%2C9.7222&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:20:17+00:00",
+      "bytes": 201953,
+      "sha256": "1de798870d35dfe366c60be1151480d60e790f1db67884a8c056ea28c712ec06",
+      "cache_file": "raw\\api_cache\\glofas_baseline_4a36b654d304f3.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111%2C9.6111&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:20:18+00:00",
+      "bytes": 203327,
+      "sha256": "0d4f7b011ad277468ecb6e633a93e143922867cec39f018c65cfed7267d44615",
+      "cache_file": "raw\\api_cache\\glofas_baseline_769b6c289438dd.json",
+      "from_cache": false
+    },
+    {
+      "tag": "glofas_baseline",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000%2C9.5000&longitude=76.2500%2C76.3556%2C76.4611%2C76.5667%2C76.6722%2C76.7778%2C76.8833%2C76.9889%2C77.0944%2C77.2000&daily=river_discharge&start_date=2015-01-01&end_date=2017-12-31",
+      "retrieved_utc": "2026-12-05T03:20:20+00:00",
+      "bytes": 203737,
+      "sha256": "476c764014c4a38e1b86a782a5c987c9b54528fb20c4b989251d5df9fa8f273b",
+      "cache_file": "raw\\api_cache\\glofas_baseline_27b61681ad3a45.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CGWETTOP%2CT2M&community=RE&longitude=76.2500&latitude=10.5000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:20:22+00:00",
+      "bytes": 8136,
+      "sha256": "01c8d2e6ce9d737bdc6dffafecd4d0d6c4d0c8bf3d8dbc8560aeb1dfe1293749",
+      "cache_file": "raw\\api_cache\\nasa_power_5dfd11f943497b.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CGWETTOP%2CT2M&community=RE&longitude=76.7250&latitude=10.5000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:20:23+00:00",
+      "bytes": 8106,
+      "sha256": "b764ed002838fb5b484a0372fbfb62b492140d3ddef235a9ccc50ee9dab501a4",
+      "cache_file": "raw\\api_cache\\nasa_power_c5abc642835b0e.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,GWETTOP,T2M&community=RE&longitude=77.2000&latitude=10.5000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:16:26+00:00",
+      "bytes": 8081,
+      "sha256": "935a65b90a5f3c5a78757dd4dcdcf3dc3784eb820b5e92f337a8cf10a2465568",
+      "cache_file": "raw\\api_cache\\nasa_power_c3ae2f4d6442bb.json",
+      "from_cache": true
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CGWETTOP%2CT2M&community=RE&longitude=76.2500&latitude=10.0000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:20:25+00:00",
+      "bytes": 8164,
+      "sha256": "f34b1f425133233be59970a0fe237d3227a282bc33ec17e7f590999cb1eb2bb9",
+      "cache_file": "raw\\api_cache\\nasa_power_9997d448e7aac1.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CGWETTOP%2CT2M&community=RE&longitude=76.7250&latitude=10.0000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:20:27+00:00",
+      "bytes": 8139,
+      "sha256": "ac8895251cf662da9e3e53c69015b88abae74efff19e7201e6c9ca47c465ff25",
+      "cache_file": "raw\\api_cache\\nasa_power_d2ece2ae1d5387.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,GWETTOP,T2M&community=RE&longitude=77.2000&latitude=10.0000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:16:32+00:00",
+      "bytes": 8072,
+      "sha256": "3b654efab83728039062f2354005bce5cbd8d88199ea90849e8a22ea896e90c1",
+      "cache_file": "raw\\api_cache\\nasa_power_a12b46e63e955d.json",
+      "from_cache": true
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CGWETTOP%2CT2M&community=RE&longitude=76.2500&latitude=9.5000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:20:29+00:00",
+      "bytes": 8146,
+      "sha256": "134c594bec25147a96c9075b16a34166433505cbe9ce5d8ae410b74d937a02b1",
+      "cache_file": "raw\\api_cache\\nasa_power_7472a5542921fd.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR%2CGWETTOP%2CT2M&community=RE&longitude=76.7250&latitude=9.5000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:20:31+00:00",
+      "bytes": 8126,
+      "sha256": "1e708faf64889a3861da0ec661ef379a8aa47175389fd4bdfc8ba49077ab8859",
+      "cache_file": "raw\\api_cache\\nasa_power_2e185ccab199c3.json",
+      "from_cache": false
+    },
+    {
+      "tag": "nasa_power",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,GWETTOP,T2M&community=RE&longitude=77.2000&latitude=9.5000&start=20180401&end=20180831&format=JSON",
+      "retrieved_utc": "2026-12-05T03:16:38+00:00",
+      "bytes": 8075,
+      "sha256": "232bced18cc88b70c1793b9370d8cb8a6214965dad6f39e2eb7e4e840b746e5b",
+      "cache_file": "raw\\api_cache\\nasa_power_f211072a82b4b7.json",
+      "from_cache": true
+    }
+  ],
+  "limitations": [
+    "ERA5-Land and GloFAS are reanalysis / model-assimilated products, not raw gauge or radar observations.",
+    "The flood label is a discharge-percentile proxy (extreme river flow), not an observed flood-extent map.",
+    "GloFAS has ~5 km resolution; small streams in a 10x10 grid may be represented by a neighbouring river cell.",
+    "Sentinel-1 SAR backscatter and MODIS NDVI (used as channels in the synthetic data) need a login-based API and are replaced here by temperature and ET0; adding them via Google Earth Engine is a straightforward extension.",
+    "Short study period (one monsoon season, one region): results are a pilot, not a general claim."
+  ],
+  "files": [
+    {
+      "path": ".gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "preview\\01_study_area_elevation.png",
+      "bytes": 35024,
+      "sha256": "3f398c554d41b1bac256614f93d52dfcb47c904d9124b5344690dd3ca0ff48f1"
+    },
+    {
+      "path": "preview\\02_rainfall_era5_vs_nasa_power.png",
+      "bytes": 86501,
+      "sha256": "addc0e20eecf5cf606a3b2e5d6b7c1ecc59c6519ebda3984c6c72c7c53f6e157"
+    },
+    {
+      "path": "preview\\03_river_discharge_and_flood_label.png",
+      "bytes": 90483,
+      "sha256": "17526ad842c3378881741d36d3fe4c90dec528e878606070e8f0af868c3ef894"
+    },
+    {
+      "path": "preview\\04_flood_label_snapshots.png",
+      "bytes": 19343,
+      "sha256": "cf4b990d6bbf5f60ac08a9b34a2576620320a4321f5f111f044ad81cc3f7d166"
+    },
+    {
+      "path": "preview\\05_feature_overview.png",
+      "bytes": 187688,
+      "sha256": "c0aa2dd3f4f608e1a6fdb953bbb8dc9b45434d8f40ade83d982281e925c831b3"
+    },
+    {
+      "path": "raw\\copernicus_dem_elevation.csv",
+      "bytes": 5094,
+      "sha256": "b91d7de03287623c9d66cf44306c146c38c1249c3ccc94e3cb2d6ae133e52ae4"
+    },
+    {
+      "path": "raw\\era5land_daily_meteorology.csv",
+      "bytes": 835593,
+      "sha256": "45ccaceadb333ddbff05a38bec2aae67ed18e9ff95d62c2d2907c24c5ff5f780"
+    },
+    {
+      "path": "raw\\glofas_baseline_discharge.csv.gz",
+      "bytes": 438546,
+      "sha256": "6cf47a3b9b55ffed693257a884a7528aed83fa3ba49c56181854dda6c9402012"
+    },
+    {
+      "path": "raw\\glofas_flood_thresholds.csv",
+      "bytes": 4952,
+      "sha256": "050631e5eb520cf1c500d3308ed51b33311e7f039e2765b408a6f256fe3d31c4"
+    },
+    {
+      "path": "raw\\glofas_river_discharge.csv",
+      "bytes": 726698,
+      "sha256": "ff04a0f80226e5d35ddcf3c1067d86b898eb620aea911cf9cf28a10e440e72a6"
+    },
+    {
+      "path": "raw\\nasa_power_daily.csv",
+      "bytes": 53313,
+      "sha256": "e466eeeb53ed9e19ad2c3b0a34953f5f1be64a787be23887a0c0533e34d01727"
+    },
+    {
+      "path": "real_kerala2018_rows10_cols10_days153.npz",
+      "bytes": 557930,
+      "sha256": "4038e57507f6057eca9e0568d77653e9315a946b594180da1111e08c1ed97226"
+    }
+  ],
+  "n_api_requests": 40,
+  "api_cache_files": 77
+}

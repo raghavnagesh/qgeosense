@@ -1,0 +1,18 @@
+﻿seed: 42
+grid:
+  rows: 20
+  cols: 20
+days: 90
+sequence_length: 14
+synthetic:
+  elevation_scale: 50.0
+  rainfall_mean: 5.0
+  rainfall_std: 10.0
+  noise_std: 0.1
+quantum:
+  qubits: 4
+  circuit_depth: 1
+training:
+  batch_size: 32
+  epochs: 50
+  lr: 1e-3

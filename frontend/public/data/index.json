@@ -1,0 +1,1 @@
+{"datasets":[{"id":"synthetic","title":"Synthetic grid","kind":"synthetic"},{"id":"real","title":"Real data","kind":"real"}],"hasRealModels":true,"hasRealManifest":true,"predictions":["real"],"generated_utc":"2026-12-05T03:25:25+00:00"}

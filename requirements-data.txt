@@ -1,0 +1,5 @@
+# Extra requirements for scripts/download_real_data.py and scripts/export_*.py
+numpy
+pandas
+requests
+matplotlib
